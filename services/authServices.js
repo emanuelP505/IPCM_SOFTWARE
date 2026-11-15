@@ -5,7 +5,6 @@ import { criarToken } from '../api/_auth.js'
 import { setCookie } from'../cookieHelp/setCookie.js' 
 import * as authRepository from '../repositories/authRepository.js'
 import * as userRepository from '../repositories/userRepositories.js'
-import * as empresaRepository from '../repositories/empresaRepository.js'
 
 //CONSTANTES GLOBAIS
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -15,24 +14,24 @@ const TEMPO_BLOQUEIO_MIN = 15
 
 
 export const authServices={
-    async loginServices(email,senha,ip) {
+    async login(email,senha,ip) {
     
     // 1. BUSCAR USUARIO
     const usuario = await authRepository.findByEmail(email);
     if(!usuario) {
       await authRepository.salvarLog(email, ip, false);
-      throw new Error('INVALID_CREDENTIALS')
+      throw new Error('INEXISTENT_ACCOUNT')
    }
 
     // 2. VERIFICAR BLOQUEIO
     if(usuario.bloqueado_ate && new Date() < new Date(usuario.bloqueado_ate)) {
       const minutos = Math.ceil((new Date(usuario.bloqueado_ate) - new Date()) / 1000 / 60);
-      throw new Error('Conta bloqueada')
+      throw new Error('Blocked_Account')
     }
 
     // 3. COMPARAR SENHA
     const hashSalvo = usuario.senha_hash;
-    if (!hashSalvo)  throw new Error('CONTA SEM SENHA')
+    if (!hashSalvo)  throw new Error('ACCOUNT_WITHOUT_PASSWORD')
      
         const senhaCorreta = await bcrypt.compare(senha, hashSalvo);
     
@@ -49,7 +48,7 @@ export const authServices={
     await  authRepository.blockUser(usuario.id,bloqueado_ate)
       await authRepository.salvarLog(email, ip, false);
       
-     throw new Error('Credenciais invalidoa')
+     throw new Error('INVALID_CREDENTIALS')
     }
 
     // 4. ACERTOU: zera tentativas
@@ -58,8 +57,8 @@ export const authServices={
 
     // 5. VALIDAR REGRAS
     const perfis_permitidos = ['direcao','aluno','empresa'];
-    if(!perfis_permitidos.includes(usuario.role))throw new Error("Seu cargo não tem essa permissão")
-       if(usuario.status!== 'ativo')throw new Error("Conta desativada")
+    if(!perfis_permitidos.includes(usuario.role))throw new Error("PERMISSION_DENIED")
+       if(usuario.status!== 'ativo')throw new Error("ACCOUNT_DISABLED")
      
     if(usuario.empresa_id && usuario.role!=='admin') {
       const  empresa = await empresaRepository.findEmpresaAtivaById(usuario.empresa_id);
@@ -105,9 +104,7 @@ export const authServices={
     const expiresAt = new Date(Date.now() + 30 * 60 * 1000);
 
     await authRepository.criarResetToken(user.id,token,expiresAt)
-//  db.query(`INSERT INTO password_resets(user_id, token, expires_at) VALUES ($1, $2, $3)`, [user.id, token, expiresAt]);
-
-    const resetLink = `https://kumbu-orpin.vercel.app/resetar-senha?token=${token}`; // <- pega da Vercel
+    const resetLink = `https://ipcm.vercel.app/resetar-senha?token=${token}`; // 
 
     
     await resend.emails.send({
@@ -116,7 +113,7 @@ export const authServices={
   subject: 'Solicitação de redefinição de senha',
   html: `
     <p>Prezado(a) ${user.nome},</p>
-    <p>Recebemos uma solicitação para redefinir a senha da sua conta no sistema KUMBU.</p>
+    <p>Recebemos uma solicitação para redefinir a senha da sua conta no sistema IPCM.</p>
     <p>Para continuar, utilize o link abaixo. Ele é válido por 1 hora:</p>
     <p>
     <a href="${resetLink}" style="display:inline-block; padding:12px 24px; background:#4F46E5; color:#fff; text-decoration:none; border-radius:8px; margin: 16px 0;">
@@ -124,7 +121,7 @@ export const authServices={
       </a>
       </p>
     <p>Caso não tenha solicitado, por favor ignore este e-mail.</p>
-    <p>Atenciosamente,<br>Equipa KUMBU</p>
+    <p>Atenciosamente,<br>Equipa IPCM</p>
   `
 });
 }
@@ -132,10 +129,10 @@ export const authServices={
 ,
 // GET /api/auth/resetar-senha?token=xxx e POST /api/auth/resetar-senha
  async  validarResetToken(token) {
-      if(!token)return false
+   if(!token)return false
 
-      const reset = await authRepository.findResetValido(token)
-  return !!reset
+   const reset = await authRepository.findResetValido(token)
+   return !!reset
   }
 
   ,  async resetarSenha(token,novaSenha){
@@ -147,8 +144,8 @@ export const authServices={
     const hash = await bcrypt.hash(novaSenha, 10);
     await authRepository.updateSenha(reset.user_id,hash)
 
-     await authRepository.marcarResetUsado(reset.id)
-return true
+    await authRepository.marcarResetUsado(reset.id)
+    return true
   } 
 
 }
