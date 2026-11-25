@@ -51,6 +51,37 @@ export const authControllers =
             return res.status(401).json({erro:e.message})
         }
     },
+    async recuperarSenha(req, res) {
+  const { email } = req.body
+  try {
+    await authServices.recuperarSenha(email)
+    return res.status(200).json({ message: 'Se o email existir, enviaremos um link' })
+  } catch (e) {
+    // Qualquer erro aqui dentro, será respondido de forma igual
+    console.error('Erro recuperarSenha:', e.message) // só para ti veres no log
+    return res.status(200).json({ message: 'Se o email existir, enviaremos um link' })
+  }
+}
+    ,
+    async validarResetToken(req,res){
+       try{
+           const token = req.query.token || new URL(req.url, `http://${req.headers.host}`).searchParams.get('token');
+           if(!token){
+               return res.status(200).json({valido:false})
+           }
+    const valido = await authServices.validarResetToken(token)
+           
+    return res.status(200).json({valido})
+ 
+       } 
+     catch(e){
+         console.log(e.message);
+         return res.status(200).json({valido:false})
+         
+     }
+    }
+    ,
+
     async logout(req,res)
     {
         clearCookie(res, COOKIE_NAME, COOKIE_OPTS)

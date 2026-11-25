@@ -2,9 +2,9 @@ import bcrypt from 'bcryptjs'
 import crypto from 'crypto'
 import { Resend } from 'resend'
 import { criarToken } from '../api/_auth.js'
-import { setCookie } from'../cookieHelp/setCookie.js' 
 import * as authRepository from '../repositories/authRepository.js'
 import * as userRepository from '../repositories/userRepositories.js'
+import * as empresaRepository from '../repositories/empresaRepositories.js'
 
 //CONSTANTES GLOBAIS
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -17,7 +17,7 @@ export const authServices={
     async login(email,senha,ip) {
     
     // 1. BUSCAR USUARIO
-    const usuario = await authRepository.findByEmail(email);
+    const usuario = await userRepository.findByEmail(email);
     if(!usuario) {
       await authRepository.salvarLog(email, ip, false);
       throw new Error('INEXISTENT_ACCOUNT')
@@ -26,7 +26,7 @@ export const authServices={
     // 2. VERIFICAR BLOQUEIO
     if(usuario.bloqueado_ate && new Date() < new Date(usuario.bloqueado_ate)) {
       const minutos = Math.ceil((new Date(usuario.bloqueado_ate) - new Date()) / 1000 / 60);
-      throw new Error('Blocked_Account')
+      throw new Error(`ACCOUNT_BLOCKED:${minutos}`)
     }
 
     // 3. COMPARAR SENHA
@@ -42,10 +42,10 @@ export const authServices={
       let bloqueado_ate = null;
 
       if(novasTentativas >= MAX_TENTATIVAS) {
-        bloqueado_ate = new Date(Date.now() + TEMPO_BLOQUEIO_MIN * 60 * 1000);
-      }
+  bloqueado_ate = new Date(Date.now() + TEMPO_BLOQUEIO_MIN * 60 * 1000);
+  await authRepository.blockUser(usuario.id, bloqueado_ate)
+}
       
-    await  authRepository.blockUser(usuario.id,bloqueado_ate)
       await authRepository.salvarLog(email, ip, false);
       
      throw new Error('INVALID_CREDENTIALS')
@@ -56,14 +56,14 @@ export const authServices={
     await authRepository.salvarLog(email, ip, true);
 
     // 5. VALIDAR REGRAS
-    const perfis_permitidos = ['direcao','aluno','empresa'];
-    if(!perfis_permitidos.includes(usuario.role))throw new Error("PERMISSION_DENIED")
-       if(usuario.status!== 'ativo')throw new Error("ACCOUNT_DISABLED")
-     
-    if(usuario.empresa_id && usuario.role!=='admin') {
-      const  empresa = await empresaRepository.findEmpresaAtivaById(usuario.empresa_id);
-       if(!empresa)  throw new Error('EMPRESA BLOQUEADA')
-    }
+ 
+const perfis_permitidos = ['direcao','aluno','empresa'];
+
+      
+if(usuario.empresa_id && usuario.role === 'empresa') {
+  const empresa = await empresaRepository.findEmpresaAtivaById(usuario.empresa_id);
+  if(!empresa) throw new Error('EMPRESA_BLOQUEADA')
+}
 
     // 6. CRIAR TOKEN JWT
     const token = await criarToken(usuario)
@@ -84,48 +84,50 @@ export const authServices={
   
 ,
 // POST /api/auth/recuperar-senha
- async  recuperarSenha(email) {
-     if(!email) throw new Error('E-MAIL OBRIGATORIO') 
+ async recuperarSenha(email) {
+  if (!email) throw new Error('E-MAIL OBRIGATORIO')
+
+  const usuario = await userRepository.findByEmail(email)
+
+  // 1. Se não existe, retorna true e sai.
+  if (!usuario) return true
+
+  const tentativas = await authRepository.contarResetsRecentes(usuario.id)
   
-    const usuarios = await userRepository.findByEmail(email)
-  
-    if(!usuarios ) return true
-   //throw new Error('Se o email existir, enviaremos um link')
+  // 2. Se já pediu muito, retorna true também. Não lança erro para fora.
+  // Só faz log interno para tu saberes, o utilizador não vê.
+  if (tentativas >= 3) {
+    console.log(`Rate limit reset senha para user ${usuario.id}`)
+    return true
+  }
 
-    const user = usuarios;
+  const token = crypto.randomBytes(32).toString('hex');
+  const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // Mudei para 1h
 
-    const tentativas = await authRepository.contarResetsRecentes(user.id)
-    if(tentativas >= 3){
-    throw new Error('Muitos pedidos. Tente novamente em 10 minutos')
-      //  return res.status(429).json({erro:'Muitos pedidos. Tente novamente em 10 minutos'});
-    }
-
-    const token = crypto.randomBytes(32).toString('hex'); // <- nativo
-    const expiresAt = new Date(Date.now() + 30 * 60 * 1000);
-
-    await authRepository.criarResetToken(user.id,token,expiresAt)
-    const resetLink = `https://ipcm.vercel.app/resetar-senha?token=${token}`; // 
-
-    
+  await authRepository.criarResetToken(usuario.id, token, expiresAt)
+  const resetLink = `${process.env.FRONTEND_URL}/resetar-senha?token=${token}`;
+  atry{
     await resend.emails.send({
-  from: 'KUMBU <onboarding@resend.dev>',
-  to: email,
-  subject: 'Solicitação de redefinição de senha',
-  html: `
-    <p>Prezado(a) ${user.nome},</p>
-    <p>Recebemos uma solicitação para redefinir a senha da sua conta no sistema IPCM.</p>
-    <p>Para continuar, utilize o link abaixo. Ele é válido por 1 hora:</p>
-    <p>
-    <a href="${resetLink}" style="display:inline-block; padding:12px 24px; background:#4F46E5; color:#fff; text-decoration:none; border-radius:8px; margin: 16px 0;">
-         Redefinir minha senha
-      </a>
-      </p>
-    <p>Caso não tenha solicitado, por favor ignore este e-mail.</p>
-    <p>Atenciosamente,<br>Equipa IPCM</p>
-  `
-});
-}
+    from: 'KUMBU <onboarding@resend.dev>',
+    to: email,
+    subject: 'Solicitação de redefinição de senha',
+    html: `
+      <p>Prezado(a) ${usuario.nome},</p>
+      <p>Recebemos uma solicitação para redefinir a senha da sua conta no sistema IPCM.</p>
+      <p>Para continuar, utilize o link abaixo. Ele é válido por 1 hora:</p>
+      <p><a href="${resetLink}">Redefinir minha senha</a></p>
+      <p>Caso não tenha solicitado, por favor ignore este e-mail.</p>
+    `
+  });
 
+  }
+   catch(err){
+     await authRepository.marcarResetUsado(reset.id)
+throw new Error('FALHA_ENVIAR_EMAIL')
+   }
+  // 3. Se correu tudo, retorna true igual
+  return true
+}
 ,
 // GET /api/auth/resetar-senha?token=xxx e POST /api/auth/resetar-senha
  async  validarResetToken(token) {

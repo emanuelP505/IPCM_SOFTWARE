@@ -39,10 +39,10 @@ export async function criarRefreshToken(usuarioId)
 
 }
 
-export async function validarToken(req) {
+export async function validarSessao(req) {
   let payload = null;
 
-   const cookie = req.headers.cookie?.split('; ').find(c => c.startsWith(`${COOKIE_NAME}=`));
+  const cookie = req.headers.cookie?.split('; ').find(c => c.startsWith(`${COOKIE_NAME}=`));
   if (cookie) {
     const token = cookie.split('=')[1];
     try {
@@ -53,19 +53,8 @@ export async function validarToken(req) {
     }
   }
 
-  if(!payload) {
-    const userHeader = req.headers['x-user'];
-    if(userHeader) {
-      try {
-        payload = JSON.parse(userHeader);
-      } catch(e) {
-        console.log("x-user inválido")
-      }
-    }
-  }
-
-  req.usuario = payload; 
-     return payload;
+  req.usuario = payload;
+  return payload;
 }
 
 export function checarRole(usuario, roles_permitidas)
