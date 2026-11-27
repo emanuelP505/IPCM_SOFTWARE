@@ -1,0 +1,56 @@
+/* estilos/variables.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* PALETA DE CORES - Campos Maria */
+  --navy: #12284A;
+  --navy-dark: #0B1C33;
+  --lime: #9CCB1B;
+  --lime-dark: #7FA815;
+  --yellow: #FFD500;
+
+  --white: #FFFFFF;
+  --bg: #F4F6F8;
+  --text-dark: #1A2332;
+  --text-gray: #5A6B7E;
+  --border: #E2E8F0;
+
+  /* Cores de estado */
+  --success: #22C55E; /* Aprovado */
+  --warning: #FFD500; /* Pendente */
+  --error: #EF4444;   /* Rejeitado */
+
+  /* 2. FONTES DE TEXTO */
+  --font-titulo: 'Montserrat', sans-serif;
+  --font-texto: 'Inter', sans-serif;
+
+  /* 3. TAMANHOS DE TEXTO*/
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-xxl: 32px;
+
+  /*4. ESPAÇAMENTOS*/
+  /* Usa sempre estes, nunca inventes 13px, 17px */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* 5. CANTOS ARREDONDADOS */
+  --radius-sm: 8px;   /* inputs, botões pequenos */
+  --radius-md: 12px;  /* cards */
+  --radius-lg: 20px;  /* card de login */
+  --radius-full: 999px; /* pills, avatar */
+
+  /*6. SOMBRAS*/
+  --shadow-card: 0 4px 20px rgba(18, 40, 74, 0.08);
+  --shadow-btn: 0 2px 8px rgba(18, 40, 74, 0.15);
+
+  /* 7. LARGURA MÁXIMA*/
+  --container: 1200px;
+}
