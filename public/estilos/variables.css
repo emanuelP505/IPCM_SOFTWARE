@@ -23,6 +23,7 @@
 
   /* 2. FONTES DE TEXTO */
   --font-titulo: 'Montserrat', sans-serif;
+  --font-btn: 'Montserrat', sans-serif;
   --font-texto: 'Inter', sans-serif;
 
   /* 3. TAMANHOS DE TEXTO*/
@@ -53,4 +54,10 @@
 
   /* 7. LARGURA MÁXIMA*/
   --container: 1200px;
+  --shadow-tab-sm: 0 2px 6px rgba(18, 40, 74, 0.08);
+
+  /* Alpha GRANDE - tab ativo / selecionado, flutuante */
+  --shadow-tab-lg: 0 10px 24px rgba(18, 40, 74, 0.18);
+
+  
 }

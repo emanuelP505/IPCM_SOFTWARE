@@ -1,0 +1,172 @@
+body{
+  background: var(--bg);
+  font-family: var(--font-titulo);
+  margin: 0; 
+  min-height: 100vh;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.lado-esquerdo {
+  position: relative;
+  background-image: url('../CM.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end; /* texto em baixo, como na imagem */
+  padding: 40px;
+  color: white;
+}
+
+/* ISTO é o efeito escuro por cima da foto */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(11, 28, 51, 0.35),
+    rgba(11, 28, 51, 0.85)
+  );
+}
+
+.conteudo-esquerdo {
+  position: relative; /* para ficar POR CIMA do overlay */
+  z-index: 1;
+}
+
+.logo {
+  width: 90px;
+  margin-bottom: 20px;
+  background: transparent; /* fundo branco para o logo sobressair */
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.lado-direito {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #F4F6F8;
+  padding: 16px;
+}
+
+
+
+
+
+.painel {
+  display: none;
+}
+.painel.ativo {
+  display: block;
+}
+
+.container{
+   width: 100%;
+  max-width: 420px; /* usa isto em vez de var(--container) */
+  margin: 0 auto;
+  box-sizing: border-box;
+  background: var(--white);
+  border: 1px solid var(--border);
+  
+  box-shadow: var(--shadow-card);
+  padding: var(--space-md);
+  
+  border-radius: var(--radius-md);
+}
+.container h1{
+  text-align: center;
+}
+.container p{
+  text-align: center;
+  font-family: var(--font-texto);
+  font-size: var(--text-md);
+}
+.container a{
+  text-decoration: none;
+   font-family: var(--font-texto);
+  font-size: var(--text-xs);
+  color: var(--navy);
+}
+
+.btn{
+  border: var(--border);
+  background: var(--lime);
+  box-shadow: var(--shadow-btn);
+  font-weight: 600;
+  font-family: var(--font-btn);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  color: var(--white);
+  width:100%;
+}
+.btn:hover{
+  background : var(--lime-dark);
+}
+
+input{
+  width: 100%; /* 300px fixo estraga no telemóvel, usa 100% */
+  display: block;
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  outline: none;
+  border: 1px solid rgba(18, 40, 74, 0.20); /* CORRIGIDO: 1px solid + cor */
+  margin: var(--space-sm) 0;
+  box-sizing: border-box;
+}
+label, select{
+  display: block;
+}
+input:focus{ /* usa focus, não hover, para o input */
+  border-color: var(--bg);
+  box-shadow: var(--shadow-card);
+}
+
+.tabs{
+  display: flex;
+  justify-content: space-between;
+  background: #F4F6F8; /* CORRIGIDO: cor, não sombra */
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-sm);
+  padding: 4px; /* para os tabs não colarem na borda */
+}
+
+.tab{
+  cursor: pointer;
+  flex: 1;
+  white-space: nowrap;
+  text-align: center;
+  padding: var(--space-sm); /* CORRIGIDO: mete o padding aqui, não só no active */
+  border-radius: var(--radius-sm);
+  color: var(--navy);
+}
+
+.tab.active{
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: var(--shadow-tab-lg);
+}
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .lado-esquerdo {
+    display: flex;
+    min-height: 140px;
+    align-items: center;
+    padding: 20px;
+    background-position: center 30%;
+  }
+  .lado-esquerdo h2{
+    font-size: 18px;
+  }
+  .lado-esquerdo p{
+    display: none;
+  }
+  .logo{
+    width: 90px;
+  }
+}

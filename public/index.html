@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="./estilos/variables.css">
+  <link rel="stylesheet" href="./estilos/login.css">
+</head>
+<body>
+  <div class="layout">
+  
+   <div class="lado-esquerdo">
+    <div class="overlay"></div>
+    
+    <div class="conteudo-esquerdo">
+      <img src="logotipo.jpg" class="logo">
+      <h2>A rede dos finalistas do Campos Maria</h2>
+      <p>Conecta-te com colegas, empresas e oportunidades.</p>
+    </div>
+  </div>
+    <div class="lado-direito">
+      <div class="container">
+    <section class="tabs">
+      <span data-target="entrar" class="tab active">  Entrar    </span>
+      <span data-target="ativar-conta" class="tab">  Ativar Conta </span>
+      <span data-target="registrar-empresa" class="tab">Registrar Empresa  </span>
+    </section>
+        <div class="painel ativo" id="entrar">
+          <h1>Bem-vindo de Volta </h1>
+    <p>Inicie a sessão para aceder à plataforma dos finalistas </p>
+    
+    <label>E-mail</label>
+    <input id="email" type="text">
+    <label>Senha </label>
+    <input id="senha" type="password">
+    <button class="btn">Entrar</button>
+    <a href="recuperar-senha.html">Esqueceste a sua senha?</a>
+
+        </div>  
+        <div class="painel" id="ativar-conta">
+          <label>Código de verificação : </label>
+          <input type="text">
+          <label>E-mail : </label>
+          <input type="text">
+          <label>Definir senha : </label>
+          <input type="password">
+          <label>Confirmar Senha : </label>
+          <input type="password">
+          <button class="btn"> Ativar Conta</button>
+        </div>
+        <div class="painel" id="registrar-empresa">
+             <label>Nome da sua Empresa: </label>
+          <input type="text">
+         
+            <label>NIF : </label>
+          <input type="text">
+          <label>E-mail Corporativo: </label>
+          <input type="text">
+          <label>Número de telefone/WhatsApp : </label>
+          <input type="number">
+       <label>Sector de Atuação: </label>
+<select id="sector-empresa">
+  <option value="">Selecione a área de atuação</option>
+  <option value="fisioterapia">Fisioterapia</option>
+  <option value="farmacia">Farmácia</option>
+  <option value="informatica">Informática</option>
+  <option value="mecanica">Mecânica</option>
+  <option value="contabilidade">Contabilidade</option>
+  <option value="outra">Outra área</option>
+</select>
+          <label>Definir senha : </label>
+          <input type="password">
+          <label>Confirmar Senha : </label>
+          <input type="password">
+          <button class="btn">Registrar Empresa</button>
+        </div>
+      </div>
+    </div>
+  
+ 
+</div>
+  
+  <script>
+  const tabs = document.querySelectorAll('.tab');
+  const entrar = document.getElementById('entrar');
+const ativarConta = document.getElementById('ativar-conta');
+const registrarEmpresa = document.getElementById('registrar-empresa');
+  const blocos = [entrar, ativarConta, registrarEmpresa]
+  tabs.forEach(tab=>
+  tab.addEventListener('click',()=>{
+    
+    for(let i =0;i<blocos.length;i++){
+      blocos[i].style.display = 'none' ;
+    }
+      
+      for(let i =0;i<tabs.length;i++){
+      tabs[i].classList.remove('active') ;
+    }
+        
+      tab.classList.add('active')
+        
+        for(let i =0;i<blocos.length;i++)
+          {
+      if(tab.dataset.target === blocos[i].id)
+        {
+        blocos[i].style.display = 'block';
+      }
+    }
+      
+  })
+  );
+  </script>
+</body>
+
+</html>
