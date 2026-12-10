@@ -1,61 +1,68 @@
 body{
-  background: var(--bg);
+  margin: 0;
+  min-height: 100vh;
   font-family: var(--font-titulo);
-  margin: 0; 
-  min-height: 100vh;
-}
-.layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 100vh;
-  width: 100%;
-}
-
-.lado-esquerdo {
-  position: relative;
+  
   background-image: url('../CM.jpg');
   background-size: cover;
   background-position: center;
-  display: flex;
-  align-items: flex-end; /* texto em baixo, como na imagem */
-  padding: 40px;
-  color: white;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  position: relative;
 }
 
-/* ISTO é o efeito escuro por cima da foto */
+/* Efeito escuro por cima da foto toda */
 .overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: linear-gradient(
     rgba(11, 28, 51, 0.35),
     rgba(11, 28, 51, 0.85)
   );
+  z-index: 0;
 }
 
-.conteudo-esquerdo {
-  position: relative; /* para ficar POR CIMA do overlay */
+.layout {
+  position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  gap: 20px;
+}
+
+.topo{
+  text-align: center;
+  color: white;
+  max-width: 520px;
+}
+
+.topo h2{
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.topo p{
+  margin: 0;
+  opacity: 0.85;
+  font-family: var(--font-texto);
+  font-size: var(--text-md);
 }
 
 .logo {
-  width: 90px;
-  margin-bottom: 20px;
-  background: transparent; /* fundo branco para o logo sobressair */
+  width: 110px;
+  margin: 0 auto 16px auto;
+  display: block;
+  background: white;
   border-radius: 12px;
   padding: 8px;
 }
-
-.lado-direito {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #F4F6F8;
-  padding: 16px;
-}
-
-
-
-
 
 .painel {
   display: none;
@@ -65,16 +72,14 @@ body{
 }
 
 .container{
-   width: 100%;
-  max-width: 420px; /* usa isto em vez de var(--container) */
+  width: 100%;
+  max-width: 420px;
   margin: 0 auto;
   box-sizing: border-box;
   background: var(--white);
   border: 1px solid var(--border);
-  
   box-shadow: var(--shadow-card);
   padding: var(--space-md);
-  
   border-radius: var(--radius-md);
 }
 .container h1{
@@ -86,8 +91,11 @@ body{
   font-size: var(--text-md);
 }
 .container a{
+  display: block;
+  text-align: center;
+  margin-top: 10px;
   text-decoration: none;
-   font-family: var(--font-texto);
+  font-family: var(--font-texto);
   font-size: var(--text-xs);
   color: var(--navy);
 }
@@ -102,25 +110,35 @@ body{
   border-radius: var(--radius-sm);
   color: var(--white);
   width:100%;
+  cursor: pointer;
+  margin-top: 8px;
 }
 .btn:hover{
   background : var(--lime-dark);
 }
 
 input{
-  width: 100%; /* 300px fixo estraga no telemóvel, usa 100% */
+  width: 100%;
   display: block;
   padding: var(--space-sm);
   border-radius: var(--radius-sm);
   outline: none;
-  border: 1px solid rgba(18, 40, 74, 0.20); /* CORRIGIDO: 1px solid + cor */
+  border: 1px solid rgba(18, 40, 74, 0.20);
   margin: var(--space-sm) 0;
   box-sizing: border-box;
 }
 label, select{
   display: block;
 }
-input:focus{ /* usa focus, não hover, para o input */
+select{
+  width: 100%;
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(18, 40, 74, 0.20);
+  margin: var(--space-sm) 0;
+  box-sizing: border-box;
+}
+input:focus{
   border-color: var(--bg);
   box-shadow: var(--shadow-card);
 }
@@ -128,10 +146,10 @@ input:focus{ /* usa focus, não hover, para o input */
 .tabs{
   display: flex;
   justify-content: space-between;
-  background: #F4F6F8; /* CORRIGIDO: cor, não sombra */
+  background: #F4F6F8;
   box-shadow: var(--shadow-card);
   border-radius: var(--radius-sm);
-  padding: 4px; /* para os tabs não colarem na borda */
+  padding: 4px;
 }
 
 .tab{
@@ -139,9 +157,10 @@ input:focus{ /* usa focus, não hover, para o input */
   flex: 1;
   white-space: nowrap;
   text-align: center;
-  padding: var(--space-sm); /* CORRIGIDO: mete o padding aqui, não só no active */
+  padding: var(--space-sm);
   border-radius: var(--radius-sm);
   color: var(--navy);
+  font-size: 13px;
 }
 
 .tab.active{
@@ -149,24 +168,78 @@ input:focus{ /* usa focus, não hover, para o input */
   color: var(--white);
   box-shadow: var(--shadow-tab-lg);
 }
+
 @media (max-width: 768px) {
-  .layout {
-    grid-template-columns: 1fr;
+  body{
+    background-attachment: scroll;
   }
-  .lado-esquerdo {
-    display: flex;
-    min-height: 140px;
-    align-items: center;
-    padding: 20px;
-    background-position: center 30%;
+  .topo h2{
+    font-size: 20px;
   }
-  .lado-esquerdo h2{
-    font-size: 18px;
-  }
-  .lado-esquerdo p{
-    display: none;
+  .topo p{
+    font-size: 14px;
   }
   .logo{
-    width: 90px;
+    width: 80px;
+  }
+  .layout{
+    justify-content: flex-start;
+    padding-top: 32px;
+  }
+}
+
+
+
+
+.erro {
+  display: none; /* escondido por padrão, só aparece quando tem erro */
+  margin-top: 6px;
+  min-height: 18px; /* evita o formulário a saltar quando o erro aparece */
+
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left; /* alinhado com o input, não no centro */
+  color: var(--error);
+
+  /* animação suave de entrada */
+  animation: erroIn 0.2s ease-out;
+}
+
+.erro:not(:empty) {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* Ícone de alerta automático, sem precisares de meter no HTML */
+.erro:not(:empty)::before {
+  content: "";
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* Quando o campo tem erro, o input também fica vermelho */
+.campo.tem-erro input,
+.campo.tem-erro select {
+  border-color: var(--error);
+  background-color: color-mix(in srgb, var(--error) 6%, transparent);
+}
+
+.campo.tem-erro input:focus,
+.campo.tem-erro select:focus {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--error) 15%, transparent);
+  outline: none;
+}
+
+@keyframes erroIn {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
