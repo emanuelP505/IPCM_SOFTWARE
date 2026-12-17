@@ -72,9 +72,10 @@
 
   <div class="campo">
     <label>Confirmar Senha :</label>
-    <input name="confirmar-senha" type="password">
+    <input name="confirmarSenha" type="password">
     <span class="erro"></span>
   </div>
+  <span class="erro" id="erro-geral"></span>
 
   <button type="submit" class="btn">Ativar Conta</button>
 </form>
@@ -129,9 +130,10 @@
 
   <div class="campo">
     <label>Confirmar Senha :</label>
-    <input name="confirmar-senha" type="password">
+    <input name="confirmarSenha" type="password">
     <span class="erro"></span>
   </div>
+  <span class="erro" id="erro-geral"></span>
 
   <button type="submit" class="btn">Registrar Empresa</button>
 </form>
@@ -163,6 +165,9 @@
       })
     );
   </script>
-  <script src="./scripts/login.js"></script>
+<script type="module" src="js/auth/login.js"></script>
+<script type="module" src="js/auth/ativar-conta.js"></script>
+<script type="module" src="js/auth/registrar-empresa.js"></script>
+  
 </body>
 </html>

@@ -86,49 +86,38 @@ if(usuario.empresa_id && usuario.role === 'empresa') {
 // POST /api/auth/recuperar-senha
  async recuperarSenha(email) {
   if (!email) throw new Error('E-MAIL OBRIGATORIO')
-
   const usuario = await userRepository.findByEmail(email)
-
-  // 1. Se não existe, retorna true e sai.
   if (!usuario) return true
 
   const tentativas = await authRepository.contarResetsRecentes(usuario.id)
-  
-  // 2. Se já pediu muito, retorna true também. Não lança erro para fora.
-  // Só faz log interno para tu saberes, o utilizador não vê.
   if (tentativas >= 3) {
     console.log(`Rate limit reset senha para user ${usuario.id}`)
     return true
   }
 
   const token = crypto.randomBytes(32).toString('hex');
-  const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // Mudei para 1h
+  const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
 
-  await authRepository.criarResetToken(usuario.id, token, expiresAt)
+  // Guarda o retorno para ter o id
+  const reset = await authRepository.criarResetToken(usuario.id, token, expiresAt)
   const resetLink = `${process.env.FRONTEND_URL}/resetar-senha?token=${token}`;
-  atry{
-    await resend.emails.send({
-    from: 'KUMBU <onboarding@resend.dev>',
-    to: email,
-    subject: 'Solicitação de redefinição de senha',
-    html: `
-      <p>Prezado(a) ${usuario.nome},</p>
-      <p>Recebemos uma solicitação para redefinir a senha da sua conta no sistema IPCM.</p>
-      <p>Para continuar, utilize o link abaixo. Ele é válido por 1 hora:</p>
-      <p><a href="${resetLink}">Redefinir minha senha</a></p>
-      <p>Caso não tenha solicitado, por favor ignore este e-mail.</p>
-    `
-  });
 
+  try {
+    await resend.emails.send({
+      from: 'KUMBU <onboarding@resend.dev>',
+      to: email,
+      subject: 'Solicitação de redefinição de senha',
+      html: `<p>Olá ${usuario.nome}, clica aqui: <a href="${resetLink}">Redefinir minha senha</a>. Válido por 1 hora.</p>`
+    });
+  } catch(err) {
+    console.error('Falha ao enviar email:', err);
+    // Apaga o token que ficou órfão para ele não ficar no banco
+    if (reset?.id) await authRepository.marcarResetUsado(reset.id);
+    throw new Error('FALHA_ENVIAR_EMAIL')
   }
-   catch(err){
-     await authRepository.marcarResetUsado(reset.id)
-throw new Error('FALHA_ENVIAR_EMAIL')
-   }
-  // 3. Se correu tudo, retorna true igual
+
   return true
-}
-,
+}   ,
 // GET /api/auth/resetar-senha?token=xxx e POST /api/auth/resetar-senha
  async  validarResetToken(token) {
    if(!token)return false
