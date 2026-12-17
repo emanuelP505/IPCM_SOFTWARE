@@ -104,7 +104,7 @@ if (form) {
           
         return;
       }
-      console.log("Sucesso")
+      //console.log("Sucesso")
       window.location.href = './homepage.html';
     }
     catch(erro){

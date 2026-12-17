@@ -1,7 +1,7 @@
 
 
 import { pegarCampo, mostrarErro, limparTodos, limparCampo } from '../../utils/form.js';
-import { emailValido } from '../../utils/validacao.js';
+import { emailValido , validarNIF, validarTelefoneAO } from '../../utils/validacao.js';
 
 const form = document.querySelector('#registrar-empresa');
 
@@ -61,22 +61,37 @@ if (form) {
         temErro = true;
       }
 
-    
-      if (!dados.nif?.trim()) {
-        mostrarErro(cNIF, "Preencha este campo");
-        temErro = true;
-      } else if (dados.nif.trim().length !== 9) {
-        mostrarErro(cNIF, "O NIF deve ter 9 dígitos");
-        temErro = true;
-      }
+ 
 
+        if (!dados.nif.trim()) {
+          mostrarErro(cNIF, "Preencha este campo");
+          temErro = true;
+        } else {
+          const resultadoNIF = validarNIF(dados.nif); // guarda o resultado numa variável
+        
+          if (!resultadoNIF.valido) {
+            mostrarErro(cNIF, resultadoNIF.erro); // erro vem do RESULTADO, não do nif
+            temErro = true;
+          } else {
+            // Aqui podes usar o valor já limpo
+            dados.nif = resultadoNIF.normalizado; // ex: "5410000000" sem espaços
+          }
+        }
       if (!dados.telefone?.trim()) {
         mostrarErro(cTelefone, "Preencha este campo");
         temErro = true;
-      } else if (dados.telefone.trim().length !== 9) {
-        mostrarErro(cTelefone, "O telefone deve ter 9 dígitos");
-        temErro = true;
-      }
+      } else {
+          const resultadoTelefone = validarTelefoneAO(dados.telefone); // guarda o resultado numa variável
+        
+          if (!resultadoTelefone.valido) {
+            mostrarErro(cTelefone, resultadoTelefone.erro); // erro vem do RESULTADO, não do nif
+            temErro = true;
+          } else {
+            // Aqui podes usar o valor já limpo
+            dados.telefone= resultadoTelefone.normalizado; // ex: "5410000000" sem espaços
+          }
+
+          }
 
       if (!dados.email?.trim()) {
         mostrarErro(cEmail, "Preencha este campo");
