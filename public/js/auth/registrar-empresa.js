@@ -146,13 +146,43 @@ if (form) {
       });
       const dadosDaAPI = await res.json();
       
-        if (!res.ok) {
-        if (spanGeral) spanGeral.textContent = dadosDaAPI.mensagem || "Não foi possível registrar.Tente de novo";
-          
-        return;
-      }
-      console.log("Aguarde confirmação")
-     // window.location.href = './homepage.html';
+      if (!res.ok) {
+          if (spanGeral) spanGeral.textContent = dadosDaAPI.mensagem || "Não foi possível registrar. Tente de novo";
+          return;
+        }
+        
+        // SUCESSO - Mostra tela de aguardar, não faz login
+        form.style.display = 'none';
+        document.querySelector('.tabs').style.display = 'none';
+        
+      const sucesso = document.createElement('div');
+        sucesso.className = 'sucesso-cadastro';
+        sucesso.innerHTML = `
+          <div class="sucesso-icone">
+            <i data-lucide="check"></i>
+          </div>
+          <h1>Registo enviado!</h1>
+          <p>A tua empresa foi registada com sucesso.</p>
+        
+          <div class="sucesso-status">
+            <span class="ponto"></span>
+            A aguardar aprovação da coordenação
+          </div>
+        
+          <div class="sucesso-dados">
+            <div><span>Empresa:</span> <strong>${dadosEmpresa['nome-empresarial']}</strong></div>
+            <div><span>NIF:</span> <strong>${dadosEmpresa.nif}</strong></div>
+            <div><span>E-mail:</span> <strong>${dadosEmpresa.email}</strong></div>
+          </div>
+        
+          <p>Vais receber um e-mail quando a tua conta for aprovada. Tempo médio: 1 a 2 dias úteis.</p>
+        
+          <a href="./index.html" class="btn">Voltar ao login</a>
+          <a href="#" class="sucesso-link">Falar com a coordenação</a>
+        `;
+        form.parentElement.appendChild(sucesso);
+              lucide.createIcons();
+              
     }
     catch(erro){
       if(spanGeral)spanGeral.textContent = "Sem ligação, verifica a tua internet";

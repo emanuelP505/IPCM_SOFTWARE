@@ -1,0 +1,117 @@
+.sucesso-cadastro {
+  text-align: center;
+  padding: 24px 8px 8px 8px;
+  animation: erroIn 0.3s ease-out;
+}
+
+/* Círculo verde com o visto */
+.sucesso-icone {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px auto;
+  background: color-mix(in srgb, var(--lime) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lime) 30%, transparent);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--lime);
+}
+
+.sucesso-icone svg {
+  width: 36px;
+  height: 36px;
+}
+
+.sucesso-cadastro h1 {
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--navy);
+  margin: 0 0 12px 0;
+  text-align: center;
+}
+
+.sucesso-cadastro p {
+  font-family: var(--font-texto);
+  font-size: var(--text-md);
+  color: #4b5563;
+  line-height: 1.5;
+  margin: 0 0 12px 0;
+  text-align: center;
+}
+
+.sucesso-cadastro p strong {
+  color: var(--navy);
+}
+
+/* Caixinha de status "Aguardar aprovação" */
+.sucesso-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  font-family: var(--font-texto);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  margin: 16px 0;
+}
+
+.sucesso-status .ponto {
+  width: 8px;
+  height: 8px;
+  background: #F59E0B;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: piscar 1.5s infinite;
+}
+
+/* Caixinha com os dados que ele enviou */
+.sucesso-dados {
+  background: #F4F6F8;
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin: 16px 0;
+  text-align: left;
+  font-family: var(--font-texto);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--navy);
+}
+
+.sucesso-dados span {
+  color: #6b7280;
+}
+
+.sucesso-cadastro .btn {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.sucesso-link {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-texto);
+  font-size: var(--text-xs);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+@keyframes piscar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@media (max-width: 768px) {
+  .sucesso-cadastro {
+    padding: 16px 4px 4px 4px;
+  }
+  .sucesso-cadastro h1 {
+    font-size: 19px;
+  }
+}
