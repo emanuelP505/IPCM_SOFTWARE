@@ -243,3 +243,104 @@ input:focus{
     transform: translateY(0);
   }
 }
+
+.campo {
+  margin-bottom: 14px;
+}
+
+.campo label {
+  font-family: var(--font-texto);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+/* O wrapper que segura input + ícone */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Sobrescreve o teu input geral SÓ quando está dentro do wrapper */
+.input-wrap input,
+.input-wrap select {
+  margin: 0; /* tira o margin que tinhas no input geral */
+  padding: 12px 44px 12px 42px; /* direita para o olho, esquerda para o ícone */
+  width: 100%;
+  font-family: var(--font-texto);
+  font-size: 15px;
+  background: #fff;
+}
+
+/* Select não precisa de tanto padding à direita se não tem olho */
+.input-wrap select {
+  padding-right: 42px;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Ícone da esquerda */
+.input-wrap .icon-left {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 19px;
+  height: 19px;
+  color: #6b7280;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Quando clica no campo, o ícone fica azul navy */
+.input-wrap:focus-within .icon-left {
+  color: var(--navy);
+}
+
+/* Botão do olho da senha */
+.toggle-password {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #6b7280;
+  border-radius: 8px;
+  padding: 0;
+}
+
+.toggle-password:hover {
+  background: #f3f4f6;
+  color: var(--navy);
+}
+
+.toggle-password svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Seta do select - fica à direita, não confunde com o olho */
+.icon-right-select {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #6b7280;
+  pointer-events: none;
+}
+
+/* Quando o campo tem erro, o ícone também fica vermelho */
+.campo.tem-erro .icon-left {
+  color: var(--error);
+}

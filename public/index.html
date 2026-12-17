@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./estilos/variables.css">
   <link rel="stylesheet" href="./estilos/login.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+ 
+ <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
 <script>eruda.init();</script>
 </head>
@@ -20,132 +21,200 @@
       <p>Conecta-te com colegas, empresas e oportunidades.</p>
     </div>
 
-    <!-- FORMULÁRIO -->
-    <div class="container">
-      <section class="tabs">
-        <span data-target="entrar" class="tab active">Entrar</span>
-        <span data-target="ativar-conta" class="tab">Ativar Conta</span>
-        <span data-target="registrar-empresa" class="tab">Registrar Empresa</span>
-      </section>
-    <!--ENTRAR -->
-<form class="painel ativo" id="entrar">
-  <h1>Bem-vindo de Volta</h1>
-  <p>Inicie a sessão para aceder à plataforma dos finalistas</p>
 
-  <div class="campo">
-    <label>E-mail</label>
-    <input name="email" type="text">
-    <span class="erro"></span>
-  </div>
+<div class="container">
+  <section class="tabs">
+    <span data-target="entrar" class="tab active">Entrar</span>
+    <span data-target="ativar-conta" class="tab">Ativar Conta</span>
+    <span data-target="registrar-empresa" class="tab">Registrar Empresa</span>
+  </section>
 
-  <div class="campo">
-    <label>Senha</label>
-    <input name="senha" type="password">
-    <span class="erro"></span>
-  </div>
-  <span class="erro" id="erro-geral"></span>
-  <button type="submit" class="btn">Entrar</button>
-  <a href="recuperar-senha.html">Esqueceste a sua senha?</a>
-</form>
+  <!-- ENTRAR -->
+  <form class="painel ativo" id="entrar">
+    <h1>Bem-vindo de Volta</h1>
+    <p>Inicie a sessão para aceder à plataforma dos finalistas</p>
 
-<!--ATIVAR CONTA -->
-<form class="painel" id="ativar-conta">
-  <h1>Recebeu seu convite? Ative já a sua conta</h1>
-
-  <div class="campo">
-    <label>Código de verificação :</label>
-    <input name="codigo" type="text">
-    <span class="erro"></span>
-  </div>
-
-  <div class="campo">
-    <label>E-mail :</label>
-    <input name="email" type="text">
-    <span class="erro"></span>
-  </div>
-
-  <div class="campo">
-    <label>Definir senha :</label>
-    <input name="senha" type="password">
-    <span class="erro"></span>
-  </div>
-
-  <div class="campo">
-    <label>Confirmar Senha :</label>
-    <input name="confirmarSenha" type="password">
-    <span class="erro"></span>
-  </div>
-  <span class="erro" id="erro-geral"></span>
-
-  <button type="submit" class="btn">Ativar Conta</button>
-</form>
-
-<!--REGISTRAR EMPRESA -->
-<form class="painel" id="registrar-empresa">
-  <h1>Junte-se a nós e conheça os nossos talentos</h1>
-
-  <div class="campo">
-    <label>Nome da sua Empresa:</label>
-    <input name="nome-empresarial" type="text">
-    <span class="erro"></span>
-  </div>
-
-  <div class="campo">
-    <label>NIF :</label>
-    <input name="nif" type="text">
-    <span class="erro"></span>
-  </div>
-
-  <div class="campo">
-    <label>E-mail Corporativo:</label>
-    <input name="email" type="text">
-    <span class="erro"></span>
-  </div>
-
-  <div class="campo">
-    <label>Número de telefone/WhatsApp :</label>
-    <input name="telefone" type="number">
-    <span class="erro"></span>
-  </div>
-
-  <div class="campo">
-    <label>Sector de Atuação:</label>
-    <select name="sector">
-      <option value="">Selecione a área de atuação</option>
-      <option value="fisioterapia">Fisioterapia</option>
-      <option value="farmacia">Farmácia</option>
-      <option value="informatica">Informática</option>
-      <option value="mecanica">Mecânica</option>
-      <option value="contabilidade">Contabilidade</option>
-      <option value="outra">Outra área</option>
-    </select>
-    <span class="erro"></span>
-  </div>
-
-  <div class="campo">
-    <label>Definir senha :</label>
-    <input name="senha" type="password">
-    <span class="erro"></span>
-  </div>
-
-  <div class="campo">
-    <label>Confirmar Senha :</label>
-    <input name="confirmarSenha" type="password">
-    <span class="erro"></span>
-  </div>
-  <span class="erro" id="erro-geral"></span>
-
-  <button type="submit" class="btn">Registrar Empresa</button>
-</form>
+    <div class="campo">
+      <label>E-mail</label>
+      <div class="input-wrap">
+        <i data-lucide="mail" class="icon-left"></i>
+        <input name="email" type="text" placeholder="exemplo@email.com">
+      </div>
+      <span class="erro"></span>
     </div>
-  </div>
 
-  <script>
-    window.addEventListener('DOMContentLoaded',()=>{
+    <div class="campo">
+      <label>Senha</label>
+      <div class="input-wrap">
+        <i data-lucide="lock" class="icon-left"></i>
+        <input name="senha" type="password" placeholder="A sua senha">
+        <button type="button" class="toggle-password" aria-label="Mostrar senha">
+          <i data-lucide="eye"></i>
+        </button>
+      </div>
+      <span class="erro"></span>
+    </div>
+
+    <span class="erro" id="erro-geral"></span>
+    <button type="submit" class="btn">Entrar</button>
+    <a href="recuperar-senha.html">Esqueceste a sua senha?</a>
+  </form>
+
+  <!-- ATIVAR CONTA -->
+  <form class="painel" id="ativar-conta">
+    <h1>Recebeu seu convite? Ative já a sua conta</h1>
+
+    <div class="campo">
+      <label>Código de verificação :</label>
+      <div class="input-wrap">
+        <i data-lucide="ticket-check" class="icon-left"></i>
+        <input name="codigo" type="text" placeholder="Ex: ABC-1234">
+      </div>
+      <span class="erro"></span>
+    </div>
+
+    <div class="campo">
+      <label>E-mail :</label>
+      <div class="input-wrap">
+        <i data-lucide="mail" class="icon-left"></i>
+        <input name="email" type="text" placeholder="exemplo@email.com">
+      </div>
+      <span class="erro"></span>
+    </div>
+
+    <div class="campo">
+      <label>Definir senha :</label>
+      <div class="input-wrap">
+        <i data-lucide="lock" class="icon-left"></i>
+        <input name="senha" type="password" placeholder="Crie uma senha forte">
+        <button type="button" class="toggle-password" aria-label="Mostrar senha">
+          <i data-lucide="eye"></i>
+        </button>
+      </div>
+      <span class="erro"></span>
+    </div>
+
+    <div class="campo">
+      <label>Confirmar Senha :</label>
+      <div class="input-wrap">
+        <i data-lucide="shield-check" class="icon-left"></i>
+        <input name="confirmarSenha" type="password" placeholder="Repita a senha">
+        <button type="button" class="toggle-password" aria-label="Mostrar senha">
+          <i data-lucide="eye"></i>
+        </button>
+      </div>
+      <span class="erro"></span>
+    </div>
+
+    <span class="erro" id="erro-geral"></span>
+    <button type="submit" class="btn">Ativar Conta</button>
+  </form>
+
+  <!-- REGISTRAR EMPRESA -->
+  <form class="painel" id="registrar-empresa">
+    <h1>Junte-se a nós e conheça os nossos talentos</h1>
+
+    <div class="campo">
+      <label>Nome da sua Empresa:</label>
+      <div class="input-wrap">
+        <i data-lucide="building-2" class="icon-left"></i>
+        <input name="nome-empresarial" type="text" placeholder="Nome da empresa">
+      </div>
+      <span class="erro"></span>
+    </div>
+
+    <div class="campo">
+      <label>NIF :</label>
+      <div class="input-wrap">
+        <i data-lucide="id-card" class="icon-left"></i>
+        <input name="nif" type="text" placeholder="Ex: 5000000000">
+      </div>
+      <span class="erro"></span>
+    </div>
+
+    <div class="campo">
+      <label>E-mail Corporativo:</label>
+      <div class="input-wrap">
+        <i data-lucide="mail" class="icon-left"></i>
+        <input name="email" type="text" placeholder="empresa@dominio.com">
+      </div>
+      <span class="erro"></span>
+    </div>
+
+    <div class="campo">
+      <label>Número de telefone/WhatsApp :</label>
+      <div class="input-wrap">
+        <i data-lucide="phone" class="icon-left"></i>
+        <input name="telefone" type="number" placeholder="923 000 000">
+      </div>
+      <span class="erro"></span>
+    </div>
+
+    <div class="campo">
+      <label>Sector de Atuação:</label>
+      <div class="input-wrap">
+        <i data-lucide="briefcase" class="icon-left"></i>
+        <select name="sector">
+          <option value="">Selecione a área de atuação</option>
+          <option value="fisioterapia">Fisioterapia</option>
+          <option value="farmacia">Farmácia</option>
+          <option value="informatica">Informática</option>
+          <option value="mecanica">Mecânica</option>
+          <option value="contabilidade">Contabilidade</option>
+          <option value="outra">Outra área</option>
+        </select>
+        <i data-lucide="chevron-down" class="icon-right-select"></i>
+      </div>
+      <span class="erro"></span>
+    </div>
+
+    <div class="campo">
+      <label>Definir senha :</label>
+      <div class="input-wrap">
+        <i data-lucide="lock" class="icon-left"></i>
+        <input name="senha" type="password" placeholder="Crie uma senha forte">
+        <button type="button" class="toggle-password" aria-label="Mostrar senha">
+          <i data-lucide="eye"></i>
+        </button>
+      </div>
+      <span class="erro"></span>
+    </div>
+
+    <div class="campo">
+      <label>Confirmar Senha :</label>
+      <div class="input-wrap">
+        <i data-lucide="shield-check" class="icon-left"></i>
+        <input name="confirmarSenha" type="password" placeholder="Repita a senha">
+        <button type="button" class="toggle-password" aria-label="Mostrar senha">
+          <i data-lucide="eye"></i>
+        </button>
+      </div>
+      <span class="erro"></span>
+    </div>
+
+    <span class="erro" id="erro-geral"></span>
+    <button type="submit" class="btn">Registrar Empresa</button>
+  </form>
+</div>
+
+<script>
+  lucide.createIcons();
+
+  // Mostrar / ocultar senha
+  document.querySelectorAll('.toggle-password').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = btn.parentElement.querySelector('input');
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      
+      // Troca o ícone eye <-> eye-off
+      btn.innerHTML = `<i data-lucide="${isPassword ? 'eye-off' : 'eye'}"></i>`;
       lucide.createIcons();
+      btn.setAttribute('aria-label', isPassword ? 'Ocultar senha' : 'Mostrar senha');
     });
-  </script>
-  <script>
+  });
+</script>
+   <script>
     const tabs = document.querySelectorAll('.tab');
     const entrar = document.getElementById('entrar');
     const ativarConta = document.getElementById('ativar-conta');
